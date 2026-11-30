@@ -6,7 +6,7 @@ breakages, GraphQL, SDK exports, and JSON Schema changes between two versions,
 then passes or fails your workflow per a policy you configure.
 
 - **No account, no API key, no subscription.** Payment is x402: USDC on Base.
-- **You own your payment key.** GENESIS never sees your private key — only the
+- **You own your payment key.** Velqiris never sees your private key — only the
   standard x402 `PAYMENT-SIGNATURE` a client produces against the quoted amount.
 
 ## What it does
@@ -66,8 +66,8 @@ X402_PRIVATE_KEY = 0x… (a Base USDC-funded EIP-3009 signing key)
 ```
 
 - The key is masked in the log (`::add-mask::`) before any other output.
-- The action only signs the **exact** quoted amount to the canonical GENESIS
-  Exodus payout address. There is no unlimited approval and no unrelated spend.
+- The action only signs the **exact** quoted amount to the canonical Velqiris
+  payout address. There is no unlimited approval and no unrelated spend.
 
 ## Permissions & data flow
 

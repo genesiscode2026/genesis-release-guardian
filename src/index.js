@@ -87,7 +87,7 @@ async function main() {
   console.log(`Release Guardian (${mode}) quoted ${amountUsd} USDC — within ceiling ${maxSpend}`);
 
   if (dryRun) {
-    console.log(`DRY RUN: skipping payment. Would pay ${amountUsd} USDC to the canonical Exodus payout.`);
+    console.log(`DRY RUN: skipping payment. Would pay ${amountUsd} USDC to the canonical Velqiris payout.`);
     setOutput('verdict', 'DRY_RUN');
     setOutput('severity', 'NONE');
     setOutput('breaking_count', 0);

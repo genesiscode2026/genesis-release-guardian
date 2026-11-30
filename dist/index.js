@@ -43876,7 +43876,7 @@ const basePreconf = /*#__PURE__*/ defineChain({
 });
 //# sourceMappingURL=base.js.map
 ;// CONCATENATED MODULE: ./src/index.js
-// GENESIS Release Guardian — GitHub Action entrypoint.
+// Velqiris Release Guardian — GitHub Action entrypoint.
 //
 // Pay-per-call x402 gate. Buyer payment credentials are read from a GitHub
 // Secret and NEVER logged. The action enforces a hard spending ceiling against
@@ -43965,7 +43965,7 @@ async function main() {
   console.log(`Release Guardian (${mode}) quoted ${amountUsd} USDC — within ceiling ${maxSpend}`);
 
   if (dryRun) {
-    console.log(`DRY RUN: skipping payment. Would pay ${amountUsd} USDC to the canonical Exodus payout.`);
+    console.log(`DRY RUN: skipping payment. Would pay ${amountUsd} USDC to the canonical Velqiris payout.`);
     setOutput('verdict', 'DRY_RUN');
     setOutput('severity', 'NONE');
     setOutput('breaking_count', 0);
