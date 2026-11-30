@@ -20,6 +20,19 @@ test('action uses node20 runtime and requires buyer private-key input', () => {
   assert.match(action, /required:\s*true/);
 });
 
+test('dry-run is a useful no-wallet preview rather than a quote-only probe', () => {
+  const action = readFileSync(new URL('../action.yml', import.meta.url), 'utf8');
+  const source = readFileSync(new URL('../src/index.js', import.meta.url), 'utf8');
+  const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+
+  assert.match(source, /PREVIEW_ENDPOINT/);
+  assert.match(source, /preview_potential_changes/);
+  assert.match(source, /no payment was signed/i);
+  assert.match(action, /run the real scope preview/i);
+  assert.match(readme, /Try it in CI for free/i);
+  assert.match(readme, /dry-run: 'true'/);
+});
+
 test('no shell execution primitives are used', () => {
   assert.ok(!/child_process/.test(src), 'no child_process import in action');
   assert.ok(!/execSync|exec\(|spawn\(|execFile/.test(src), 'no exec/spawn calls in action');

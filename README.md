@@ -2,10 +2,10 @@
 
 [![GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-Velqiris%20Release%20Guardian-0d6b50)](https://github.com/marketplace/actions/velqiris-release-guardian)
 
-A minimal, pay-per-call **x402** cross-contract release gate for CI. It calls the
-live Velqiris Release Guardian API to check MCP tool contracts, common OpenAPI
-breakages, GraphQL, SDK exports, and JSON Schema changes between two versions,
-then passes or fails your workflow per a policy you configure.
+A cross-contract release gate for CI with a **free, no-wallet preview** and an
+optional pay-per-call **x402** verdict. It calls the live Velqiris Release
+Guardian API to check MCP tool contracts, common OpenAPI breakages, GraphQL,
+SDK exports, and JSON Schema changes between two versions.
 
 - **Free browser preview:** [`/release-guardian`](https://genesis-agent-tools.genesisagenttools.workers.dev/release-guardian) (no wallet required to check spec classification & change scope).
 - **Prefer offline CI with zero per-call wallet?** Get the self-hosted [`VELQIRIS MCP Release Gate` bundle (29 USDC one-time)](https://x402git.com/genesiscode2026/genesis-mcp-production-readiness?campaign_id=rg-readme) or review the [official site](https://genesiscode2026.github.io/velqiris/) and [full source portfolio](https://velqiris-acquisition.netlify.app/).
@@ -25,7 +25,37 @@ pull_request (or any trigger)
   → pass or fail per `fail-on`
 ```
 
-## Usage
+## Try it in CI for free — no wallet or secret
+
+This mode validates the inputs, identifies the contract type and reports the
+number of potential changes. It never signs or sends a payment.
+
+```yaml
+name: api-compat-preview
+on:
+  pull_request:
+    paths: ['spec/**', 'openapi/**']
+
+jobs:
+  release-guardian-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preview API compatibility scope
+        id: guard
+        uses: genesiscode2026/genesis-release-guardian@v1
+        with:
+          previous-spec: spec/openapi.baseline.json
+          current-spec: spec/openapi.json
+          dry-run: 'true'
+      - run: echo "potential_changes=${{ steps.guard.outputs.preview_potential_changes }}"
+```
+
+The preview deliberately does not label a change SAFE, RISKY or BREAKING. That
+decision remains the paid verdict so the free result cannot be mistaken for a
+release approval.
+
+## Full verdict — 0.005 USDC
 
 ```yaml
 name: api-compat
@@ -60,7 +90,8 @@ jobs:
 | `mode` | no | `quick` | `quick` (0.005 USDC) or `deep` (0.019 USDC, explicit opt-in) |
 | `max-spend-usd` | no | `0.005` | Hard ceiling. Set it to `0.019` when explicitly choosing Deep. The action aborts **before signing** if the live quote exceeds this or the published mode price |
 | `fail-on` | no | `breaking` | `breaking` (fail on BREAKING), `risky` (fail on BREAKING+RISKY), `never` |
-| `private-key` | yes | — | Your x402 EIP-3009 signing key, funded with USDC on Base. Use a GitHub Secret |
+| `dry-run` | no | `false` | Run the useful free preview and show the live quote without a wallet or payment |
+| `private-key` | paid mode only | — | Your x402 EIP-3009 signing key, funded with USDC on Base. Use a GitHub Secret |
 
 ## Required secret
 
@@ -92,6 +123,9 @@ X402_PRIVATE_KEY = 0x… (a Base USDC-funded EIP-3009 signing key)
 | `severity` | `NONE` `LOW` `MEDIUM` `HIGH` |
 | `breaking_count` | integer |
 | `risk_count` | integer |
+| `preview_spec_type` | detected contract type in free preview mode |
+| `preview_comparable` | `true` when the two supplied artifacts are comparable |
+| `preview_potential_changes` | number of potential changes found by the free preview |
 
 ## Security
 

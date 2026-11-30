@@ -1,5 +1,5 @@
 name: 'Velqiris Release Guardian'
-description: 'Pay-per-call x402 compatibility gate for API, OpenAPI, GraphQL and schema changes. USDC on Base.'
+description: 'Free preview or paid x402 compatibility verdict for API, OpenAPI, GraphQL and schema changes.'
 author: 'Velqiris'
 branding:
   icon: 'shield'
@@ -25,7 +25,7 @@ inputs:
     required: false
     default: 'breaking'
   dry-run:
-    description: 'If true, stop after the 402 pre-flight and report the quoted price without paying.'
+    description: 'If true, run the real scope preview and report the live quote without requiring a wallet or paying.'
     required: false
     default: 'false'
   private-key:
@@ -41,6 +41,12 @@ outputs:
     description: 'Number of breaking findings'
   risk_count:
     description: 'Number of risky findings'
+  preview_spec_type:
+    description: 'Detected input type in free preview mode (for example openapi or json-schema)'
+  preview_comparable:
+    description: 'Whether the supplied artifacts can be compared by Release Guardian'
+  preview_potential_changes:
+    description: 'Number of potential changes found by the free scope preview'
 
 runs:
   using: 'node20'

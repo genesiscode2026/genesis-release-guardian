@@ -43894,6 +43894,7 @@ const basePreconf = /*#__PURE__*/ defineChain({
 
 const ORIGIN = 'https://genesis-agent-tools.genesisagenttools.workers.dev';
 const ENDPOINT = ORIGIN + '/api/flagships/release-guardian';
+const PREVIEW_ENDPOINT = ENDPOINT + '/preview';
 const BASE_RPC = 'https://mainnet.base.org';
 const USDC_DECIMALS = 1e6;
 const MODE_PRICE_USD = { quick: 0.005, deep: 0.019 };
@@ -43945,6 +43946,33 @@ async function main() {
   const current = loadSpec(getInput('current-spec'), 'current-spec');
   const body = JSON.stringify({ tier: mode, input: { previous, current } });
 
+  // Give first-time users useful CI output without requiring a funded wallet.
+  // `dry-run` remains non-paying, but now exercises the real preview engine
+  // before reporting the live x402 quote.
+  let preview = null;
+  if (dryRun) {
+    const previewResponse = await fetch(PREVIEW_ENDPOINT, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ previous, current }),
+    });
+    if (!previewResponse.ok) fail(`free preview returned HTTP ${previewResponse.status}`);
+    preview = await previewResponse.json();
+    setOutput('verdict', 'PREVIEW');
+    setOutput('severity', 'NONE');
+    setOutput('breaking_count', 0);
+    setOutput('risk_count', 0);
+    setOutput('preview_spec_type', preview?.spec_type || 'unknown');
+    setOutput('preview_comparable', Boolean(preview?.comparable));
+    setOutput('preview_potential_changes', preview?.potential_change_count ?? 0);
+    console.log(
+      `Free preview: type ${preview?.spec_type || 'unknown'}, ` +
+      `comparable ${Boolean(preview?.comparable)}, ` +
+      `potential changes ${preview?.potential_change_count ?? 0}`,
+    );
+    if (preview?.limitation) console.log(`Preview scope: ${preview.limitation}`);
+  }
+
   // 1) Pre-flight: read the live 402 challenge and enforce the ceiling BEFORE
   //    producing any signature. This request never pays.
   const probe = await fetch(ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' }, body });
@@ -43965,11 +43993,7 @@ async function main() {
   console.log(`Release Guardian (${mode}) quoted ${amountUsd} USDC — within ceiling ${maxSpend}`);
 
   if (dryRun) {
-    console.log(`DRY RUN: skipping payment. Would pay ${amountUsd} USDC to the canonical Velqiris payout.`);
-    setOutput('verdict', 'DRY_RUN');
-    setOutput('severity', 'NONE');
-    setOutput('breaking_count', 0);
-    setOutput('risk_count', 0);
+    console.log(`FREE PREVIEW: no payment was signed. A full verdict would cost ${amountUsd} USDC.`);
     return;
   }
 
