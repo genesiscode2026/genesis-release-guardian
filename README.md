@@ -7,7 +7,6 @@ live Velqiris Release Guardian API to check MCP tool contracts, common OpenAPI
 breakages, GraphQL, SDK exports, and JSON Schema changes between two versions,
 then passes or fails your workflow per a policy you configure.
 
-- **No account, no API key, no subscription.** Payment is x402: USDC on Base.
 - **Free browser preview:** [`/release-guardian`](https://genesis-agent-tools.genesisagenttools.workers.dev/release-guardian) (no wallet required to check spec classification & change scope).
 - **Prefer offline CI with zero per-call wallet?** Get the self-hosted [`VELQIRIS MCP Release Gate` bundle (29 USDC one-time)](https://x402git.com/genesiscode2026/genesis-mcp-production-readiness?campaign_id=rg-readme) or review the [official site](https://genesiscode2026.github.io/velqiris/) and [full source portfolio](https://velqiris-acquisition.netlify.app/).
 
