@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// GENESIS Release Guardian — npx CLI runner.
+// Velqiris Release Guardian — npx CLI runner.
 //
 // Free mode (no payment):
 //   npx genesis-release-guardian --prev openapi-v1.json --curr openapi-v2.json
@@ -41,7 +41,7 @@ const has = (flag) => args.includes(flag);
 
 if (has('--help') || has('-h')) {
   console.log(`
-GENESIS Release Guardian CLI — API Breaking Change Detector
+Velqiris Release Guardian CLI — API Breaking Change Detector
 ===========================================================
 
 Free preview (no payment, no wallet):
@@ -117,7 +117,7 @@ async function runPreview() {
 
   const divider = '─'.repeat(60);
   console.log(`\n${divider}`);
-  console.log('GENESIS Release Guardian — Free Scope Preview');
+  console.log('Velqiris Release Guardian — Free Scope Preview');
   console.log(divider);
   console.log(`Spec type   : ${j.spec_type || 'unknown'}`);
   console.log(`Input valid : ${j.input_valid ? 'Yes ✓' : 'No ✗'}`);
@@ -184,7 +184,7 @@ async function runPaid() {
     console.log(`Pre-flight: quoted ${amountUsd} USDC — within ceiling ${maxSpend} USDC`);
 
     if (dryRun) {
-      console.log(`DRY RUN: would pay ${amountUsd} USDC to Exodus Treasury on Base. Aborting before signing.`);
+      console.log(`DRY RUN: would pay ${amountUsd} USDC to the Velqiris treasury on Base. Aborting before signing.`);
       process.exit(0);
     }
 
@@ -214,7 +214,7 @@ async function runPaid() {
 
       const divider = '─'.repeat(60);
       console.log(`\n${divider}`);
-      console.log('GENESIS Release Guardian — Full Paid Verdict');
+      console.log('Velqiris Release Guardian — Full Paid Verdict');
       console.log(divider);
       console.log(`Verdict   : ${verdict}`);
       console.log(`Severity  : ${severity}`);
@@ -231,7 +231,7 @@ async function runPaid() {
         ? ['BREAKING', 'RISKY'].includes(out?.result?.status)
         : false;
     if (shouldFail) {
-      console.error(`\nRelease blocked by GENESIS Release Guardian: verdict ${out?.result?.status}`);
+      console.error(`\nRelease blocked by Velqiris Release Guardian: verdict ${out?.result?.status}`);
       process.exit(1);
     }
   }

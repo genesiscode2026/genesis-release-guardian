@@ -1,4 +1,4 @@
-// GENESIS Release Guardian — GitHub Action entrypoint.
+// Velqiris Release Guardian — GitHub Action entrypoint.
 //
 // Pay-per-call x402 gate. Buyer payment credentials are read from a GitHub
 // Secret and NEVER logged. The action enforces a hard spending ceiling against

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "GENESIS Release Guardian GitHub Action — pay-per-call x402 API compatibility gate.",
+  "description": "Velqiris Release Guardian GitHub Action — pay-per-call x402 API compatibility gate.",
   "scripts": {
     "build": "ncc build src/index.js -o dist --license licenses.txt"
   },

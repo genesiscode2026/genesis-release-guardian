@@ -1,7 +1,7 @@
-# GENESIS Release Guardian — GitHub Action
+# Velqiris Release Guardian — GitHub Action
 
 A minimal, pay-per-call **x402** cross-contract release gate for CI. It calls the
-live GENESIS Release Guardian API to check MCP tool contracts, common OpenAPI
+live Velqiris Release Guardian API to check MCP tool contracts, common OpenAPI
 breakages, GraphQL, SDK exports, and JSON Schema changes between two versions,
 then passes or fails your workflow per a policy you configure.
 
