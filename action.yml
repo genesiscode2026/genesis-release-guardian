@@ -1,5 +1,5 @@
 name: 'Velqiris Release Guardian'
-description: 'Pay-per-call x402 API compatibility gate. Detects breaking API/OpenAPI/GraphQL/schema changes between two versions and fails the workflow per your policy. No API key, no account — payment is x402 USDC on Base.'
+description: 'Pay-per-call x402 compatibility gate for API, OpenAPI, GraphQL and schema changes. USDC on Base.'
 author: 'Velqiris'
 branding:
   icon: 'shield'
